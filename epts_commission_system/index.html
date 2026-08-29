@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent commission and OR Report</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero no-print">
+      <div>
+        <p class="eyebrow">EPTS commission system</p>
+        <h1>Agent commission and OR Report</h1>
+        <p class="hero-copy">Search by agent code or name, choose multiple months and multiple commission types, then print either a statement form or a credit-style summary.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="statementModeBtn" class="primary-btn" type="button">Statement form</button>
+        <button id="creditModeBtn" class="secondary-btn active" type="button">Credit form</button>
+        <button id="printBtn" class="ghost-btn" type="button">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <section class="control-panel no-print">
+      <div class="field-block search-block">
+        <label for="agentSearch">Agent name or code</label>
+        <input id="agentSearch" list="agentList" type="text" placeholder="Example: 723136 or LIM SIEW LAN">
+        <datalist id="agentList"><option value="243501">Agent 243501</option><option value="723100">EPTS MANSION SDN BHD</option><option value="723136">LIM SIEW LAN</option><option value="723311">Agent 723311</option><option value="724082">Agent 724082</option><option value="724843">Agent 724843</option><option value="724862">Agent 724862</option><option value="724942">Agent 724942</option><option value="724989">Agent 724989</option><option value="725047">Agent 725047</option><option value="725072">Agent 725072</option><option value="725093">Agent 725093</option><option value="725229">Agent 725229</option><option value="725291">Agent 725291</option><option value="725323">Agent 725323</option><option value="725337">Agent 725337</option><option value="725338">Agent 725338</option><option value="725339">Agent 725339</option><option value="725343">Agent 725343</option><option value="725346">Agent 725346</option><option value="725549">LEE TAI LEE</option><option value="725550">Agent 725550</option><option value="725595">Agent 725595</option><option value="725596">Agent 725596</option><option value="725740">Agent 725740</option><option value="725773">Agent 725773</option><option value="725798">Agent 725798</option><option value="726149">Agent 726149</option><option value="726243">Agent 726243</option><option value="726609">CHOONG GUAN YEE</option><option value="726624">Agent 726624</option><option value="726814">Agent 726814</option><option value="726839">Agent 726839</option><option value="727091">Agent 727091</option><option value="727198">Agent 727198</option><option value="727560">Agent 727560</option><option value="727981">Agent 727981</option><option value="728230">Agent 728230</option><option value="728724">Agent 728724</option><option value="729228">Agent 729228</option><option value="729740">Agent 729740</option><option value="730252">Agent 730252</option><option value="730284">Agent 730284</option><option value="730364">Agent 730364</option><option value="730794">Agent 730794</option><option value="730923">Agent 730923</option><option value="730950">Agent 730950</option><option value="731029">Agent 731029</option><option value="731222">Agent 731222</option><option value="731224">Agent 731224</option><option value="731228">Agent 731228</option><option value="731229">Agent 731229</option><option value="731241">Agent 731241</option><option value="731407">Agent 731407</option><option value="731632">Agent 731632</option><option value="732144">Agent 732144</option><option value="732672">Agent 732672</option><option value="732792">Agent 732792</option><option value="732887">Agent 732887</option><option value="732903">Agent 732903</option><option value="733007">Agent 733007</option><option value="733178">Agent 733178</option><option value="733298">Agent 733298</option><option value="733346">Agent 733346</option><option value="733377">Agent 733377</option><option value="733403">Agent 733403</option><option value="733506">Agent 733506</option><option value="733616">Agent 733616</option><option value="733643">Agent 733643</option><option value="733775">Agent 733775</option><option value="734061">Agent 734061</option><option value="734153">Agent 734153</option><option value="734189">Agent 734189</option><option value="734329">Agent 734329</option><option value="734398">Agent 734398</option><option value="734460">Agent 734460</option><option value="734511">Agent 734511</option><option value="734559">Agent 734559</option></datalist>
+      </div>
+
+      <div class="field-block">
+        <label for="monthPresetSelect">Month range</label>
+        <select id="monthPresetSelect">
+          <option value="latest_1">Latest 1 month</option>
+          <option value="latest_2">Latest 2 months</option>
+          <option value="latest_3">Latest 3 months</option>
+          <option value="whole_year">Whole year</option>
+          <option value="custom">Custom months</option>
+        </select>
+      </div>
+
+      <div class="field-block">
+        <label>&nbsp;</label>
+        <button id="searchBtn" class="primary-btn" type="button">Search agent</button>
+      </div>
+
+      <div class="field-block full-span">
+        <label>Month selection</label>
+        <div id="monthChooser" class="selection-group">
+        <label class="selection-chip active">
+          <input type="checkbox" value="2026-03" checked="">
+          <span>2026-03</span>
+        </label>
+      
+        <label class="selection-chip ">
+          <input type="checkbox" value="2026-02">
+          <span>2026-02</span>
+        </label>
+      
+        <label class="selection-chip ">
+          <input type="checkbox" value="2026-01">
+          <span>2026-01</span>
+        </label>
+      </div>
+        <p class="field-help">You can tick multiple months directly, for example January + February. If you tick the months yourself, the page will switch to custom month mode automatically.</p>
+      </div>
+
+      <div class="field-block full-span">
+        <div class="field-inline-head">
+          <label>Commission type</label>
+          <div class="inline-actions">
+            <button id="selectAllTypesBtn" class="tiny-btn" type="button">Select all</button>
+            <button id="clearTypesBtn" class="tiny-btn" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="typeChooser" class="selection-group">
+        <label class="selection-chip active">
+          <input type="checkbox" value="personal_commission" checked="">
+          <span>Personal commission</span>
+        </label>
+      
+        <label class="selection-chip active">
+          <input type="checkbox" value="renewal_commission" checked="">
+          <span>Renewal commission</span>
+        </label>
+      
+        <label class="selection-chip active">
+          <input type="checkbox" value="overriding" checked="">
+          <span>Overriding</span>
+        </label>
+      
+        <label class="selection-chip active">
+          <input type="checkbox" value="renewal_overriding" checked="">
+          <span>Renewal overriding</span>
+        </label>
+      </div>
+        <p class="field-help">You can choose multiple options together, for example `Personal commission + Renewal commission`.</p>
+      </div>
+    </section>
+
+    <section id="matchList" class="match-list no-print">
+        <button class="match-chip" type="button" data-agent-code="723136">
+          723136 · LIM SIEW LAN
+        </button>
+      </section>
+
+    <main id="resultRoot" class="result-root">
+    <article class="result-card">
+      <header class="result-header">
+        <div>
+          <span class="badge">Agent lookup result</span>
+          <h2>LIM SIEW LAN</h2>
+          <p>Agent code: 723136</p>
+          <p>Period: Latest 1 month (2026-03)</p>
+          <p>Commission type: Personal commission, Renewal commission, Overriding, Renewal overriding</p>
+        </div>
+        <div class="note-card">
+          <h4>Search scope</h4>
+          <p>Showing Personal commission, Renewal commission, Overriding, Renewal overriding.</p>
+          <p>Renewal commission uses the matched premium year from the available master data when it can be identified.</p>
+        </div>
+      </header>
+      
+    <section class="metric-grid">
+      
+            <article class="metric-card">
+              <p class="metric-label">Personal commission</p>
+              <p class="metric-value">2,360.14</p>
+              <p class="metric-note">Personal commission reference: 4.30</p>
+            </article>
+          
+            <article class="metric-card">
+              <p class="metric-label">Renewal commission</p>
+              <p class="metric-value">2,384.75</p>
+              <p class="metric-note">Renewal year(s): 8, 7, 6, 5, 4, 3, 2, 10, 1</p>
+            </article>
+          
+            <article class="metric-card">
+              <p class="metric-label">Overriding</p>
+              <p class="metric-value">532.24</p>
+              <p class="metric-note">Direct OR</p>
+            </article>
+          
+            <article class="metric-card">
+              <p class="metric-label">Renewal overriding</p>
+              <p class="metric-value">1,202.66</p>
+              <p class="metric-note">Renewal year(s): 8, 7, 6, 5, 4, 3, 2, 10</p>
+            </article>
+          
+    </section>
+  
+      
+    <section class="statement-block ">
+      <div class="section-heading">
+        <h3>Statement form</h3>
+        <p>Showing Personal commission, Renewal commission, Overriding, Renewal overriding.</p>
+      </div>
+      
+      <section style="margin-top:18px;">
+        <div class="section-heading">
+          <h3>Personal commission statement</h3>
+          <p>Non-renewal commission rows from the agent statement.</p>
+        </div>
+        
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="">Month</th><th class="">Policy no.</th><th class="">Customer name</th><th class="">Type</th><th class="">Premium year</th><th class="">Personal commission</th><th class="number">Credit</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+                <tr>
+                  <td class="">2026-03</td><td class="">16003704</td><td class="">WONG PIK CHOOI</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">12.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003797</td><td class="">VIVIEN SOON VOON CHUANG</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16004039</td><td class="">CHAI SEK CHIN</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">3.65</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16006685</td><td class="">LIN SOON LEE</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">36.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30020011</td><td class="">WONG LEONG NEE</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">3.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30454674</td><td class="">LIN SOON LEE</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">1.46</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30478134</td><td class="">CHIN SHIN YEE</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30523693</td><td class="">IRWIN GOH CHENG HAN</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30575056</td><td class="">LEE WEN SHUANG</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30617125</td><td class="">LEE WING YING</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">22.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30618525</td><td class="">CHUA HOOI SIAN</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">48.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30623948</td><td class="">MAK CHEONG QUAN</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">24.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30626801</td><td class="">TANG ZHENG YU</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">37.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30630019</td><td class="">LAI FEI YONG</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">67.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30630275</td><td class="">CHIN TAI LEE</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">57.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30634575</td><td class="">CALVIN CHAN</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">30.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30640379</td><td class="">WEE MAU BENG</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">27.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30644379</td><td class="">CHONG KWI LIAN</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">52.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30645698</td><td class="">LAI LI PING</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">36.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30648333</td><td class="">CHIN QIAN LIN</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">16.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30648334</td><td class="">CHIN QIANVY</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">20.25</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30654203</td><td class="">YEAP VINCENT</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">37.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30657487</td><td class="">CHIN SHIN QING</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">60.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30663079</td><td class="">KAREN CHONG SHING WEI</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">187.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30663079</td><td class="">KAREN CHONG SHING WEI</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">37.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30671384</td><td class="">CHANG CHEE WENG</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">106.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30677784</td><td class="">PUAH GEH DER</td><td class="">IL</td><td class=""></td><td class=""></td><td class="number">59.25</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30782771</td><td class="">LEE YAP LOONG</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">298.32</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30783661</td><td class="">PANG PEI JIE</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">51.53</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30785306</td><td class="">KEOK LE WEN</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">41.58</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30785308</td><td class="">KEOK LE WEN</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">33.53</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30785418</td><td class="">CHAN HAO ZHENG</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30786308</td><td class="">CHYE CHUNG WING</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">56.95</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30786355</td><td class="">CHAM ZHEN YIP</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">54.24</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30786361</td><td class="">CHAM XUE FEN</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">54.24</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30788253</td><td class="">LEE YAP LOONG</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">248.15</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30793552</td><td class="">TAN AH HOON</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">312.11</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30793735</td><td class="">WONG CHIN KEONG</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">108.48</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30793736</td><td class="">LOO SIEW HONG</td><td class="">IL</td><td class="">1</td><td class=""></td><td class="number">101.70</td>
+                </tr>
+              
+        </tbody>
+      </table>
+    </div>
+  
+      </section>
+    
+      <section style="margin-top:18px;">
+        <div class="section-heading">
+          <h3>Renewal commission statement</h3>
+          <p>Commission rows with matched premium year above 1.</p>
+        </div>
+        
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="">Month</th><th class="">Policy no.</th><th class="">Customer name</th><th class="">Type</th><th class="">Premium year</th><th class="">Personal commission</th><th class="number">Credit</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+                <tr>
+                  <td class="">2026-03</td><td class="">16002455</td><td class="">LOO SIEW HONG</td><td class="">IL</td><td class="">10</td><td class=""></td><td class="number">102.06</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003094</td><td class="">TIONG MEE KEAN</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003314</td><td class="">LIM SIEW LAN</td><td class="">IL</td><td class="">4, 10</td><td class="">Yes</td><td class="number">4.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003630</td><td class="">LOO SAU KUAN</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">6.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003662</td><td class="">MOH CHEW KENG</td><td class="">IL</td><td class="">6</td><td class=""></td><td class="number">2.10</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003885</td><td class="">WONG LAI CHEE</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">12.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16003930</td><td class="">ANG MEE MEE</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">8.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16004287</td><td class="">LEE LEY LENG</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">4.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16004651</td><td class="">TEOH SEOK HEAR</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">4.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16005093</td><td class="">LIAN KUI THAI</td><td class="">IL</td><td class="">4, 10</td><td class=""></td><td class="number">12.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16005251</td><td class="">WONG FONG YOON</td><td class="">IL</td><td class="">10</td><td class=""></td><td class="number">0.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16005699</td><td class="">CHIN TAI LENG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">3.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">16006790</td><td class="">OON CHUIN CHAIT</td><td class="">IL</td><td class="">6, 7</td><td class=""></td><td class="number">0.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30009426</td><td class="">WONG KIM CHOY</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">32.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30020012</td><td class="">HENG TECK SAI</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30431136</td><td class="">CHIN CHEE WUI</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">5.10</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30440971</td><td class="">CHUA HOOI SIAN</td><td class="">IL</td><td class="">3, 10</td><td class=""></td><td class="number">17.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30447475</td><td class="">CHANG CHEE WENG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30499046</td><td class="">CHIN MOY YOKE</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30512230</td><td class="">CHIN CHEE CHOONG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30525526</td><td class="">CHIN KOK CHING</td><td class="">IL</td><td class="">1, 4</td><td class=""></td><td class="number">4.77</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30528993</td><td class="">NG SIEW YONG</td><td class="">IL</td><td class="">8</td><td class=""></td><td class="number">2.70</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30529686</td><td class="">KEOK LE WEN</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30530569</td><td class="">YEE SIEW LIN</td><td class="">IL</td><td class="">8</td><td class=""></td><td class="number">0.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30537644</td><td class="">LAU WAI YING</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30537654</td><td class="">LAU WAI YING</td><td class="">IL</td><td class="">8</td><td class=""></td><td class="number">0.45</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30539472</td><td class="">LIM HUI YIN</td><td class="">IL</td><td class="">8</td><td class=""></td><td class="number">2.65</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30559179</td><td class="">NGU YI SHAN</td><td class="">IL</td><td class="">8</td><td class=""></td><td class="number">0.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30574690</td><td class="">SOH WAI CHENG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">3.42</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30579887</td><td class="">OON E-CHUIN</td><td class="">IL</td><td class="">7</td><td class=""></td><td class="number">0.60</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30598961</td><td class="">LAI KIM WOOI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">2.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30610347</td><td class="">LEE FOOK YUEN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">53.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30610347</td><td class="">LEE FOOK YUEN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">53.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30625576</td><td class="">CHAI XUE YAN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">29.44</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30677935</td><td class="">KHOO WEI LING</td><td class="">IL</td><td class="">5</td><td class=""></td><td class="number">19.80</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30685279</td><td class="">GAN YAO DONG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">25.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30691333</td><td class="">WOON PIT KIM</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">22.95</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30695256</td><td class="">GAN YAO DONG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">62.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30700420</td><td class="">WONG CHIN KEONG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">71.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30700421</td><td class="">LOO SIEW HONG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">65.65</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30702016</td><td class="">LIM CHEE HONG</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">36.55</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30705761</td><td class="">CHOO KIAN MAN</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">34.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30706815</td><td class="">CHIN SHIN QI</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">34.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30706884</td><td class="">CHIN SHIN YING</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">34.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30711980</td><td class="">CHENG ZHI LIN</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">38.25</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30714955</td><td class="">CHIN KIAN WEI</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">19.55</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30714957</td><td class="">CHIN KIAN WEI</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">19.55</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30714958</td><td class="">CHIN KIAN WEI</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">19.55</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30721197</td><td class="">WONG LEONG NEE</td><td class="">IL</td><td class="">4</td><td class=""></td><td class="number">54.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30724370</td><td class="">OON CHUIN CHAIT</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">8.45</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30724895</td><td class="">OON E-SHIN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">8.45</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30725442</td><td class="">LEE YAP LOONG</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">73.52</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30727989</td><td class="">NG XIN PING</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">12.68</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30728791</td><td class="">CALVIN CHAN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">16.06</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30729474</td><td class="">LIM HUI YIN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">18.59</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30729568</td><td class="">CHIN WEI REN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">16.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30731462</td><td class="">YEE SIEW LIN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">15.97</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30735254</td><td class="">WONG LAI CHEE</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">12.68</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30735433</td><td class="">WONG MOOI YOON @ WONG MOI YOON</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">93.80</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30742034</td><td class="">TAY TECK SHIONG</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">16.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30746650</td><td class="">YEW KIM YING</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">41.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30748577</td><td class="">LOO YEN FOONG</td><td class="">IL</td><td class="">2, 3</td><td class=""></td><td class="number">15.05</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30748887</td><td class="">WEE MAU BENG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">19.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30750901</td><td class="">WONG KEW SIONG</td><td class="">IL</td><td class="">2, 3</td><td class=""></td><td class="number">18.04</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30750960</td><td class="">KENNETH CHONG KAI BIN</td><td class="">IL</td><td class="">3</td><td class=""></td><td class="number">16.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30753008</td><td class="">WEE MAU BENG</td><td class="">IL</td><td class="">2, 3</td><td class=""></td><td class="number">11.06</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30753008</td><td class="">WEE MAU BENG</td><td class="">IL</td><td class="">2, 3</td><td class=""></td><td class="number">11.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30754405</td><td class="">TAY TECK SHIONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">15.80</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30754725</td><td class="">LIM CHEE KIEW</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">32.39</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30755092</td><td class="">LAI LI PING</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">20.45</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30755093</td><td class="">LAI LI PING</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">25.68</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30755734</td><td class="">CHAN SAI KEONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">24.49</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30755800</td><td class="">TING CHEE HO</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">14.22</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30758426</td><td class="">LOO SAU KUAN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">40.69</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30759111</td><td class="">LIM PIK HOON</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">27.65</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30759910</td><td class="">CHAN KAM CHEW</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">35.55</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30759912</td><td class="">CHAN KAM CHEW</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">35.55</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30760570</td><td class="">TANG SHEAU HARNG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">15.80</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30760643</td><td class="">CHIOW BOON SENG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">17.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30760733</td><td class="">LEE CHOY FONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">28.44</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30760798</td><td class="">FRANKY CHAN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">13.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30762606</td><td class="">CHUA KIM NEO</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">43.45</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30762921</td><td class="">LAI ZI LOONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">20.94</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30762947</td><td class="">LAI ZI YUAN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">19.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30762956</td><td class="">LAI ZI HAO</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">18.96</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30762965</td><td class="">CHIA CHIN CHAU</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">17.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30764475</td><td class="">CHENG JING YI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">21.53</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30764888</td><td class="">CHENG JING XIAN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">22.69</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30767056</td><td class="">LEE WEN JEFF</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">15.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30769876</td><td class="">WHITNEY CHIN WEI NI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">16.15</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30769877</td><td class="">CHIN CHEE WUI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">15.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30769878</td><td class="">CHIN CHEE WUI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">19.99</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30769879</td><td class="">CHIN CHEE WUI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">12.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30769880</td><td class="">YAP MEI SHAI</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">28.84</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30770193</td><td class="">LOO KOK CHEONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">40.69</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30770205</td><td class="">TONG SOW YOONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">31.60</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30770517</td><td class="">CHIA LEE HIANG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">22.91</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30770954</td><td class="">YEON KOK KUEN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">23.70</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30771261</td><td class="">LEE WENG FOONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">21.33</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30775507</td><td class="">LOO SOO FOON</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">43.06</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30775711</td><td class="">WONG XIN YEN</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">14.61</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30775733</td><td class="">WONG XIN ROU</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">15.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30775734</td><td class="">WONG XIN YIE</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">15.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30777660</td><td class="">LOO SOO FOON</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">106.94</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30778648</td><td class="">LUM CHOON HONG</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">13.07</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">30780468</td><td class="">WONG LEONG NEE</td><td class="">IL</td><td class="">2</td><td class=""></td><td class="number">36.14</td>
+                </tr>
+              
+        </tbody>
+      </table>
+    </div>
+  
+      </section>
+    
+    <section style="margin-top:18px;">
+      <div class="section-heading">
+        <h3>Overriding statement</h3>
+        <p>Non-renewal overriding rows only.</p>
+      </div>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="">Month</th><th class="">Section</th><th class="">Policy no.</th><th class="">Customer name</th><th class="">Premium year</th><th class="">Bucket</th><th class="number">Net OR</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16004039</td><td class="">CHAI SEK CHIN</td><td class="">1</td><td class="">first year or</td><td class="number">0.12</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30454674</td><td class="">LIN SOON LEE</td><td class="">1</td><td class="">first year or</td><td class="number">0.27</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30525526</td><td class="">CHIN KOK CHING</td><td class="">1</td><td class="">first year or</td><td class="number">0.26</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30623948</td><td class="">MAK CHEONG QUAN</td><td class="">1</td><td class="">first year or</td><td class="number">0.29</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30782771</td><td class="">LEE YAP LOONG</td><td class="">1</td><td class="">first year or</td><td class="number">114.51</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30783661</td><td class="">PANG PEI JIE</td><td class="">1</td><td class="">first year or</td><td class="number">19.78</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30785306</td><td class="">KEOK LE WEN</td><td class="">1</td><td class="">first year or</td><td class="number">15.79</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30785308</td><td class="">KEOK LE WEN</td><td class="">1</td><td class="">first year or</td><td class="number">15.65</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30785418</td><td class="">CHAN HAO ZHENG</td><td class="">1</td><td class="">first year or</td><td class="number">0.56</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30786308</td><td class="">CHYE CHUNG WING</td><td class="">1</td><td class="">first year or</td><td class="number">21.86</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30786355</td><td class="">CHAM ZHEN YIP</td><td class="">1</td><td class="">first year or</td><td class="number">20.82</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30786361</td><td class="">CHAM XUE FEN</td><td class="">1</td><td class="">first year or</td><td class="number">20.82</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30788253</td><td class="">LEE YAP LOONG</td><td class="">1</td><td class="">first year or</td><td class="number">95.25</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30793552</td><td class="">TAN AH HOON</td><td class="">1</td><td class="">first year or</td><td class="number">125.58</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30793735</td><td class="">WONG CHIN KEONG</td><td class="">1</td><td class="">first year or</td><td class="number">41.64</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30793736</td><td class="">LOO SIEW HONG</td><td class="">1</td><td class="">first year or</td><td class="number">39.04</td>
+                </tr>
+              
+        </tbody>
+      </table>
+    </div>
+  
+    </section>
+  
+    <section style="margin-top:18px;">
+      <div class="section-heading">
+        <h3>Renewal overriding statement</h3>
+        <p>Overriding rows with premium year above 1.</p>
+      </div>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="">Month</th><th class="">Section</th><th class="">Policy no.</th><th class="">Customer name</th><th class="">Premium year</th><th class="">Bucket</th><th class="number">Net OR</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16002455</td><td class="">LOO SIEW HONG</td><td class="">10</td><td class="">renewal or</td><td class="number">0.77</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16003314</td><td class="">LIM SIEW LAN</td><td class="">10</td><td class="">renewal or</td><td class="number">0.22</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16003314</td><td class="">LIM SIEW LAN</td><td class="">4</td><td class="">renewal or</td><td class="number">1.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16003630</td><td class="">LOO SAU KUAN</td><td class="">4</td><td class="">renewal or</td><td class="number">1.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16003662</td><td class="">MOH CHEW KENG</td><td class="">6</td><td class="">renewal or</td><td class="number">0.39</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16003885</td><td class="">WONG LAI CHEE</td><td class="">4</td><td class="">renewal or</td><td class="number">4.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16003930</td><td class="">ANG MEE MEE</td><td class="">4</td><td class="">renewal or</td><td class="number">3.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16004287</td><td class="">LEE LEY LENG</td><td class="">3</td><td class="">renewal or</td><td class="number">0.84</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16004651</td><td class="">TEOH SEOK HEAR</td><td class="">2</td><td class="">renewal or</td><td class="number">0.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16005093</td><td class="">LIAN KUI THAI</td><td class="">10</td><td class="">renewal or</td><td class="number">0.07</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16005093</td><td class="">LIAN KUI THAI</td><td class="">4</td><td class="">renewal or</td><td class="number">4.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16005251</td><td class="">WONG FONG YOON</td><td class="">10</td><td class="">renewal or</td><td class="number">0.07</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16005699</td><td class="">CHIN TAI LENG</td><td class="">2</td><td class="">renewal or</td><td class="number">0.17</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16006790</td><td class="">OON CHUIN CHAIT</td><td class="">7</td><td class="">renewal or</td><td class="number">0.01</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">16006790</td><td class="">OON CHUIN CHAIT</td><td class="">6</td><td class="">renewal or</td><td class="number">0.17</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30009426</td><td class="">WONG KIM CHOY</td><td class="">3</td><td class="">renewal or</td><td class="number">11.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30431136</td><td class="">CHIN CHEE WUI</td><td class="">4</td><td class="">renewal or</td><td class="number">1.80</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30440971</td><td class="">CHUA HOOI SIAN</td><td class="">10</td><td class="">renewal or</td><td class="number">0.52</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30440971</td><td class="">CHUA HOOI SIAN</td><td class="">3</td><td class="">renewal or</td><td class="number">5.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30447475</td><td class="">CHANG CHEE WENG</td><td class="">4</td><td class="">renewal or</td><td class="number">1.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30499046</td><td class="">CHIN MOY YOKE</td><td class="">4</td><td class="">renewal or</td><td class="number">1.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30525526</td><td class="">CHIN KOK CHING</td><td class="">4</td><td class="">renewal or</td><td class="number">1.21</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30528993</td><td class="">NG SIEW YONG</td><td class="">8</td><td class="">renewal or</td><td class="number">0.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30529686</td><td class="">KEOK LE WEN</td><td class="">4</td><td class="">renewal or</td><td class="number">1.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30530569</td><td class="">YEE SIEW LIN</td><td class="">8</td><td class="">renewal or</td><td class="number">0.05</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30537654</td><td class="">LAU WAI YING</td><td class="">8</td><td class="">renewal or</td><td class="number">0.08</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30539472</td><td class="">LIM HUI YIN</td><td class="">8</td><td class="">renewal or</td><td class="number">0.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30559179</td><td class="">NGU YI SHAN</td><td class="">8</td><td class="">renewal or</td><td class="number">0.06</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30574690</td><td class="">SOH WAI CHENG</td><td class="">4</td><td class="">renewal or</td><td class="number">1.21</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30579887</td><td class="">OON E-CHUIN</td><td class="">7</td><td class="">renewal or</td><td class="number">0.11</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30598961</td><td class="">LAI KIM WOOI</td><td class="">2</td><td class="">renewal or</td><td class="number">1.13</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30610347</td><td class="">LEE FOOK YUEN</td><td class="">2</td><td class="">renewal or</td><td class="number">2.02</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30625576</td><td class="">CHAI XUE YAN</td><td class="">3</td><td class="">renewal or</td><td class="number">0.68</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30677935</td><td class="">KHOO WEI LING</td><td class="">5</td><td class="">renewal or</td><td class="number">0.08</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30691333</td><td class="">WOON PIT KIM</td><td class="">4</td><td class="">renewal or</td><td class="number">8.10</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30695256</td><td class="">GAN YAO DONG</td><td class="">4</td><td class="">renewal or</td><td class="number">22.20</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30700420</td><td class="">WONG CHIN KEONG</td><td class="">4</td><td class="">renewal or</td><td class="number">28.25</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30700421</td><td class="">LOO SIEW HONG</td><td class="">4</td><td class="">renewal or</td><td class="number">26.53</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30702016</td><td class="">LIM CHEE HONG</td><td class="">4</td><td class="">renewal or</td><td class="number">12.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30705761</td><td class="">CHOO KIAN MAN</td><td class="">4</td><td class="">renewal or</td><td class="number">12.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30706815</td><td class="">CHIN SHIN QI</td><td class="">4</td><td class="">renewal or</td><td class="number">12.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30706884</td><td class="">CHIN SHIN YING</td><td class="">4</td><td class="">renewal or</td><td class="number">12.00</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30711980</td><td class="">CHENG ZHI LIN</td><td class="">4</td><td class="">renewal or</td><td class="number">13.50</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30714955</td><td class="">CHIN KIAN WEI</td><td class="">4</td><td class="">renewal or</td><td class="number">6.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30714957</td><td class="">CHIN KIAN WEI</td><td class="">4</td><td class="">renewal or</td><td class="number">6.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30714958</td><td class="">CHIN KIAN WEI</td><td class="">4</td><td class="">renewal or</td><td class="number">6.90</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30721197</td><td class="">WONG LEONG NEE</td><td class="">4</td><td class="">renewal or</td><td class="number">18.98</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30724370</td><td class="">OON CHUIN CHAIT</td><td class="">3</td><td class="">renewal or</td><td class="number">3.41</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30724895</td><td class="">OON E-SHIN</td><td class="">3</td><td class="">renewal or</td><td class="number">3.41</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30725442</td><td class="">LEE YAP LOONG</td><td class="">3</td><td class="">renewal or</td><td class="number">29.69</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30727989</td><td class="">NG XIN PING</td><td class="">3</td><td class="">renewal or</td><td class="number">5.12</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30728791</td><td class="">CALVIN CHAN</td><td class="">3</td><td class="">renewal or</td><td class="number">6.49</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30729474</td><td class="">LIM HUI YIN</td><td class="">3</td><td class="">renewal or</td><td class="number">7.51</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30729568</td><td class="">CHIN WEI REN</td><td class="">3</td><td class="">renewal or</td><td class="number">6.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30731462</td><td class="">YEE SIEW LIN</td><td class="">3</td><td class="">renewal or</td><td class="number">7.47</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30735254</td><td class="">WONG LAI CHEE</td><td class="">3</td><td class="">renewal or</td><td class="number">5.12</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30735433</td><td class="">WONG MOOI YOON @ WONG MOI YOON</td><td class="">3</td><td class="">renewal or</td><td class="number">37.88</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30742034</td><td class="">TAY TECK SHIONG</td><td class="">3</td><td class="">renewal or</td><td class="number">6.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30746650</td><td class="">YEW KIM YING</td><td class="">3</td><td class="">renewal or</td><td class="number">16.89</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30748577</td><td class="">LOO YEN FOONG</td><td class="">3</td><td class="">renewal or</td><td class="number">5.12</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30748577</td><td class="">LOO YEN FOONG</td><td class="">2</td><td class="">renewal or</td><td class="number">1.82</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30748887</td><td class="">WEE MAU BENG</td><td class="">2</td><td class="">renewal or</td><td class="number">15.19</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30750901</td><td class="">WONG KEW SIONG</td><td class="">2</td><td class="">renewal or</td><td class="number">0.25</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30750901</td><td class="">WONG KEW SIONG</td><td class="">3</td><td class="">renewal or</td><td class="number">7.05</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30750960</td><td class="">KENNETH CHONG KAI BIN</td><td class="">3</td><td class="">renewal or</td><td class="number">6.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30753008</td><td class="">WEE MAU BENG</td><td class="">2</td><td class="">renewal or</td><td class="number">8.51</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30753008</td><td class="">WEE MAU BENG</td><td class="">3</td><td class="">renewal or</td><td class="number">4.78</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30754405</td><td class="">TAY TECK SHIONG</td><td class="">2</td><td class="">renewal or</td><td class="number">12.15</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30754725</td><td class="">LIM CHEE KIEW</td><td class="">2</td><td class="">renewal or</td><td class="number">24.91</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30755092</td><td class="">LAI LI PING</td><td class="">2</td><td class="">renewal or</td><td class="number">12.07</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30755093</td><td class="">LAI LI PING</td><td class="">2</td><td class="">renewal or</td><td class="number">19.75</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30755734</td><td class="">CHAN SAI KEONG</td><td class="">2</td><td class="">renewal or</td><td class="number">18.83</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30755800</td><td class="">TING CHEE HO</td><td class="">2</td><td class="">renewal or</td><td class="number">10.94</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30758426</td><td class="">LOO SAU KUAN</td><td class="">2</td><td class="">renewal or</td><td class="number">31.29</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30759111</td><td class="">LIM PIK HOON</td><td class="">2</td><td class="">renewal or</td><td class="number">21.26</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30759910</td><td class="">CHAN KAM CHEW</td><td class="">2</td><td class="">renewal or</td><td class="number">27.34</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30759912</td><td class="">CHAN KAM CHEW</td><td class="">2</td><td class="">renewal or</td><td class="number">27.34</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30760570</td><td class="">TANG SHEAU HARNG</td><td class="">2</td><td class="">renewal or</td><td class="number">12.15</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30760643</td><td class="">CHIOW BOON SENG</td><td class="">2</td><td class="">renewal or</td><td class="number">13.37</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30760733</td><td class="">LEE CHOY FONG</td><td class="">2</td><td class="">renewal or</td><td class="number">21.87</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30760798</td><td class="">FRANKY CHAN</td><td class="">2</td><td class="">renewal or</td><td class="number">10.64</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30762606</td><td class="">CHUA KIM NEO</td><td class="">2</td><td class="">renewal or</td><td class="number">33.41</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30762921</td><td class="">LAI ZI LOONG</td><td class="">2</td><td class="">renewal or</td><td class="number">16.10</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30762947</td><td class="">LAI ZI YUAN</td><td class="">2</td><td class="">renewal or</td><td class="number">15.19</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30762956</td><td class="">LAI ZI HAO</td><td class="">2</td><td class="">renewal or</td><td class="number">14.58</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30762965</td><td class="">CHIA CHIN CHAU</td><td class="">2</td><td class="">renewal or</td><td class="number">13.37</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30764475</td><td class="">CHENG JING YI</td><td class="">2</td><td class="">renewal or</td><td class="number">17.45</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30764888</td><td class="">CHENG JING XIAN</td><td class="">2</td><td class="">renewal or</td><td class="number">18.38</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30767056</td><td class="">LEE WEN JEFF</td><td class="">2</td><td class="">renewal or</td><td class="number">12.47</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30769876</td><td class="">WHITNEY CHIN WEI NI</td><td class="">2</td><td class="">renewal or</td><td class="number">13.09</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30769877</td><td class="">CHIN CHEE WUI</td><td class="">2</td><td class="">renewal or</td><td class="number">12.47</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30769878</td><td class="">CHIN CHEE WUI</td><td class="">2</td><td class="">renewal or</td><td class="number">16.21</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30769879</td><td class="">CHIN CHEE WUI</td><td class="">2</td><td class="">renewal or</td><td class="number">9.98</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30769880</td><td class="">YAP MEI SHAI</td><td class="">2</td><td class="">renewal or</td><td class="number">23.37</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30770193</td><td class="">LOO KOK CHEONG</td><td class="">2</td><td class="">renewal or</td><td class="number">31.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30770205</td><td class="">TONG SOW YOONG</td><td class="">2</td><td class="">renewal or</td><td class="number">24.30</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30770517</td><td class="">CHIA LEE HIANG</td><td class="">2</td><td class="">renewal or</td><td class="number">17.62</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30770954</td><td class="">YEON KOK KUEN</td><td class="">2</td><td class="">renewal or</td><td class="number">18.23</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30771261</td><td class="">LEE WENG FOONG</td><td class="">2</td><td class="">renewal or</td><td class="number">16.40</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30775507</td><td class="">LOO SOO FOON</td><td class="">2</td><td class="">renewal or</td><td class="number">34.91</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30775711</td><td class="">WONG XIN YEN</td><td class="">2</td><td class="">renewal or</td><td class="number">11.84</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30775733</td><td class="">WONG XIN ROU</td><td class="">2</td><td class="">renewal or</td><td class="number">12.47</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30775734</td><td class="">WONG XIN YIE</td><td class="">2</td><td class="">renewal or</td><td class="number">12.47</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30777660</td><td class="">LOO SOO FOON</td><td class="">2</td><td class="">renewal or</td><td class="number">81.97</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30778648</td><td class="">LUM CHOON HONG</td><td class="">2</td><td class="">renewal or</td><td class="number">10.60</td>
+                </tr>
+              
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30780468</td><td class="">WONG LEONG NEE</td><td class="">2</td><td class="">renewal or</td><td class="number">29.30</td>
+                </tr>
+              
+        </tbody>
+      </table>
+    </div>
+  
+    </section>
+  
+    </section>
+  
+      
+    <section class="credit-block hidden">
+      <div class="section-heading">
+        <h3>Credit form</h3>
+        <p>Showing Personal commission, Renewal commission, Overriding, Renewal overriding.</p>
+      </div>
+      <div class="credit-sheet">
+        <div class="credit-sheet-header">
+          <div>
+            <h3>EPTS credit statement</h3>
+            <p>LIM SIEW LAN (723136)</p>
+            <p>Personal commission, Renewal commission, Overriding, Renewal overriding</p>
+          </div>
+          <div>
+            <p><strong>Period</strong></p>
+            <p>Latest 1 month (2026-03)</p>
+          </div>
+        </div>
+
+        <div class="credit-lines">
+          
+                      <div class="credit-line">
+                        <div class="label">Personal commission<div class="muted">Personal commission reference: 4.30</div></div>
+                        <div class="value">2,360.14</div>
+                      </div>
+                    
+                      <div class="credit-line">
+                        <div class="label">Renewal commission<div class="muted">Renewal year(s): 8, 7, 6, 5, 4, 3, 2, 10, 1</div></div>
+                        <div class="value">2,384.75</div>
+                      </div>
+                    
+                      <div class="credit-line">
+                        <div class="label">Overriding<div class="muted">Direct OR</div></div>
+                        <div class="value">532.24</div>
+                      </div>
+                    
+                      <div class="credit-line">
+                        <div class="label">Renewal overriding<div class="muted">Renewal year(s): 8, 7, 6, 5, 4, 3, 2, 10</div></div>
+                        <div class="value">1,202.66</div>
+                      </div>
+                    
+          <div class="credit-line total">
+            <div class="label">Selected commission types total</div>
+            <div class="value">6,479.79</div>
+          </div>
+        </div>
+
+        <div class="credit-foot">
+          <div class="signature-box">
+            <strong>Prepared by</strong>
+            <span class="muted">EPTS commission system</span>
+          </div>
+          <div class="signature-box">
+            <strong>Acknowledged by agent</strong>
+            <span class="muted">Signature / date</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    </article>
+  </main>
+  </div>
+
+  <script src="./output/agent_lookup_data.js"></script>
+  <script src="./app.js"></script>
+
+
+
+
+</body></html>
