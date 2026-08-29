@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent commission and OR Report</title>
+  <link rel="stylesheet" href="./styles.css?v=20260807c">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero no-print">
+      <div>
+        <p class="eyebrow">EPTS commission system</p>
+        <h1>Agent commission and OR Report</h1>
+        <p class="hero-copy">Search by agent code or name, choose multiple months and multiple commission types, update source documents, then print either a statement form or a credit-style summary.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="statementModeBtn" class="primary-btn" type="button">Statement form</button>
+        <button id="creditModeBtn" class="secondary-btn active" type="button">Credit form</button>
+        <button id="printBtn" class="ghost-btn" type="button">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <section class="management-panel no-print">
+      <div class="management-head">
+        <div>
+          <p class="eyebrow">Document management</p>
+          <h2>Source document update</h2>
+          <p class="hero-copy">Manage EPTS Mansion Sdn Bhd master lists and agent monthly commission statements here. This section is separate from the report output below.</p>
+        </div>
+      </div>
+
+      <section class="source-panel">
+        <div class="source-panel-head">
+          <div>
+            <h3>Source document update</h3>
+            <p>Upload new EPTS master lists and agent monthly commission statements here, then rebuild the report.</p>
+          </div>
+          <button id="refreshDataBtn" class="primary-btn" type="button">Refresh report data</button>
+        </div>
+
+        <div class="source-grid">
+          <section class="source-card">
+            <div class="source-card-head">
+              <div>
+                <h3>EPTS Mansion Sdn Bhd master list</h3>
+                <p>Upload one or more EPTS master list PDF files.</p>
+              </div>
+              <button id="deleteAllMasterBtn" class="danger-btn" type="button">Delete all master files</button>
+            </div>
+            <input id="masterUploadInput" type="file" accept=".pdf,application/pdf" multiple="">
+            <button id="uploadMasterBtn" class="secondary-btn" type="button">Upload master list PDF</button>
+          </section>
+
+          <section class="source-card">
+            <div class="source-card-head">
+              <div>
+                <h3>Agent monthly commission statement</h3>
+                <p>Upload one or more agent monthly commission statement PDF files.</p>
+              </div>
+              <button id="deleteAllAgentBtn" class="danger-btn" type="button">Delete all agent files</button>
+            </div>
+            <input id="agentUploadInput" type="file" accept=".pdf,application/pdf" multiple="">
+            <button id="uploadAgentBtn" class="secondary-btn" type="button">Upload agent statement PDF</button>
+          </section>
+        </div>
+
+        <div id="sourceStatus" class="source-status" style="color: rgb(180, 35, 24);">Unable to load source summary: Unexpected token '&lt;', "&lt;!doctype "... is not valid JSON</div>
+
+        <div class="source-grid">
+          <section class="source-card">
+            <h3>Current master list files</h3>
+            <div id="masterFileList" class="source-file-list"></div>
+          </section>
+          <section class="source-card">
+            <h3>Current agent statement files</h3>
+            <div id="agentFileList" class="source-file-list"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <section class="report-panel no-print">
+      <div class="report-head">
+        <div>
+          <p class="eyebrow">Report workspace</p>
+          <h2>Report filter and search</h2>
+          <p class="hero-copy">Use this separate area only for searching agents, choosing month range, and selecting commission types for the report output.</p>
+        </div>
+      </div>
+
+      <section class="control-panel">
+        <div class="field-block search-block">
+          <label for="agentSearch">Agent name or code</label>
+          <input id="agentSearch" list="agentList" type="text" placeholder="Example: 723136 or LIM SIEW LAN">
+          <datalist id="agentList"><option value="243501">Agent 243501</option><option value="723100">EPTS MANSION SDN BHD</option><option value="723136">LIM SIEW LAN</option><option value="723311">Agent 723311</option><option value="724082">Agent 724082</option><option value="724843">Agent 724843</option><option value="724862">Agent 724862</option><option value="724942">Agent 724942</option><option value="724989">Agent 724989</option><option value="725047">Agent 725047</option><option value="725072">Agent 725072</option><option value="725093">Agent 725093</option><option value="725229">Agent 725229</option><option value="725291">Agent 725291</option><option value="725323">Agent 725323</option><option value="725337">Agent 725337</option><option value="725338">Agent 725338</option><option value="725339">Agent 725339</option><option value="725343">Agent 725343</option><option value="725346">Agent 725346</option><option value="725549">LEE TAI LEE</option><option value="725550">Agent 725550</option><option value="725595">Agent 725595</option><option value="725596">Agent 725596</option><option value="725740">Agent 725740</option><option value="725773">Agent 725773</option><option value="725798">Agent 725798</option><option value="726149">Agent 726149</option><option value="726243">Agent 726243</option><option value="726609">CHOONG GUAN YEE</option><option value="726624">Agent 726624</option><option value="726814">Agent 726814</option><option value="726839">Agent 726839</option><option value="727091">Agent 727091</option><option value="727198">Agent 727198</option><option value="727560">Agent 727560</option><option value="727981">Agent 727981</option><option value="728230">Agent 728230</option><option value="728724">Agent 728724</option><option value="729228">Agent 729228</option><option value="729740">Agent 729740</option><option value="730252">Agent 730252</option><option value="730284">Agent 730284</option><option value="730364">Agent 730364</option><option value="730794">Agent 730794</option><option value="730923">Agent 730923</option><option value="730950">Agent 730950</option><option value="731029">Agent 731029</option><option value="731222">Agent 731222</option><option value="731224">Agent 731224</option><option value="731228">Agent 731228</option><option value="731229">Agent 731229</option><option value="731241">Agent 731241</option><option value="731407">Agent 731407</option><option value="731632">Agent 731632</option><option value="732144">Agent 732144</option><option value="732672">Agent 732672</option><option value="732792">Agent 732792</option><option value="732887">Agent 732887</option><option value="732903">Agent 732903</option><option value="733007">Agent 733007</option><option value="733178">Agent 733178</option><option value="733298">Agent 733298</option><option value="733346">Agent 733346</option><option value="733377">Agent 733377</option><option value="733403">Agent 733403</option><option value="733506">Agent 733506</option><option value="733616">Agent 733616</option><option value="733643">Agent 733643</option><option value="733775">Agent 733775</option><option value="734061">Agent 734061</option><option value="734153">Agent 734153</option><option value="734189">Agent 734189</option><option value="734329">Agent 734329</option><option value="734398">Agent 734398</option><option value="734460">Agent 734460</option><option value="734511">Agent 734511</option><option value="734559">Agent 734559</option></datalist>
+        </div>
+
+        <div class="field-block">
+          <label for="monthPresetSelect">Month range</label>
+          <select id="monthPresetSelect">
+            <option value="latest_1">Latest 1 month</option>
+            <option value="latest_2">Latest 2 months</option>
+            <option value="latest_3">Latest 3 months</option>
+            <option value="whole_year">Whole year</option>
+            <option value="custom">Custom months</option>
+          </select>
+        </div>
+
+        <div class="field-block">
+          <label>&nbsp;</label>
+          <button id="searchBtn" class="primary-btn" type="button">Search agent</button>
+        </div>
+
+        <div class="field-block full-span">
+          <label>Month selection</label>
+          <div id="monthChooser" class="selection-group">
+        <label class="selection-chip active">
+          <input type="checkbox" value="2026-03" checked="">
+          <span>2026-03</span>
+        </label>
+      </div>
+          <p class="field-help">You can tick multiple months directly, for example January + February. If you tick the months yourself, the page will switch to custom month mode automatically.</p>
+        </div>
+
+        <div class="field-block full-span">
+          <div class="field-inline-head">
+            <label>Commission type</label>
+            <div class="inline-actions">
+              <button id="selectAllTypesBtn" class="tiny-btn" type="button">Select all</button>
+              <button id="clearTypesBtn" class="tiny-btn" type="button">Clear</button>
+            </div>
+          </div>
+          <div id="typeChooser" class="selection-group">
+        <label class="selection-chip active">
+          <input type="checkbox" value="personal_commission" checked="">
+          <span>Personal commission</span>
+        </label>
+      
+        <label class="selection-chip active">
+          <input type="checkbox" value="renewal_commission" checked="">
+          <span>Renewal commission</span>
+        </label>
+      
+        <label class="selection-chip active">
+          <input type="checkbox" value="overriding" checked="">
+          <span>Overriding</span>
+        </label>
+      
+        <label class="selection-chip active">
+          <input type="checkbox" value="renewal_overriding" checked="">
+          <span>Renewal overriding</span>
+        </label>
+      </div>
+          <p class="field-help">You can choose multiple options together, for example `Personal commission + Renewal commission`.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="matchList" class="match-list no-print">
+        <button class="match-chip" type="button" data-agent-code="243501">
+          243501 · Agent 243501
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="723100">
+          723100 · EPTS MANSION SDN BHD
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="723136">
+          723136 · LIM SIEW LAN
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="723311">
+          723311 · Agent 723311
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="724082">
+          724082 · Agent 724082
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="724843">
+          724843 · Agent 724843
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="724862">
+          724862 · Agent 724862
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="724942">
+          724942 · Agent 724942
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="724989">
+          724989 · Agent 724989
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="725047">
+          725047 · Agent 725047
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="725072">
+          725072 · Agent 725072
+        </button>
+      
+        <button class="match-chip" type="button" data-agent-code="725093">
+          725093 · Agent 725093
+        </button>
+      </section>
+
+    <main id="resultRoot" class="result-root">
+    <article class="result-card">
+      <header class="result-header">
+        <div>
+          <span class="badge">Agent lookup result</span>
+          <h2>Agent 243501</h2>
+          <p>Agent code: 243501</p>
+          <p>Period: Latest 1 month (2026-03)</p>
+          <p>Commission type: Personal commission, Renewal commission, Overriding, Renewal overriding</p>
+        </div>
+        <div class="note-card">
+          <h4>Search scope</h4>
+          <p>Showing Personal commission, Renewal commission, Overriding, Renewal overriding.</p>
+          <p>Renewal commission uses the matched premium year from the available master data when it can be identified.</p>
+        </div>
+      </header>
+      
+    <section class="metric-grid">
+      
+            <article class="metric-card">
+              <p class="metric-label">Personal commission</p>
+              <p class="metric-value">0.00</p>
+              <p class="metric-note"></p>
+            </article>
+          
+            <article class="metric-card">
+              <p class="metric-label">Renewal commission</p>
+              <p class="metric-value">0.00</p>
+              <p class="metric-note"></p>
+            </article>
+          
+            <article class="metric-card">
+              <p class="metric-label">Overriding</p>
+              <p class="metric-value">53.10</p>
+              <p class="metric-note">Direct OR</p>
+            </article>
+          
+            <article class="metric-card">
+              <p class="metric-label">Renewal overriding</p>
+              <p class="metric-value">0.00</p>
+              <p class="metric-note"></p>
+            </article>
+          
+    </section>
+  
+      
+    <section class="statement-block hidden">
+      <div class="section-heading">
+        <h3>Statement form</h3>
+        <p>Showing Personal commission, Renewal commission, Overriding, Renewal overriding.</p>
+      </div>
+      
+      <section style="margin-top:18px;">
+        <div class="section-heading">
+          <h3>Personal commission statement</h3>
+          <p>Non-renewal commission rows from the agent statement.</p>
+        </div>
+        <div class="note-card"><p>No commission rows found for the selected commission type.</p></div>
+      </section>
+    
+      <section style="margin-top:18px;">
+        <div class="section-heading">
+          <h3>Renewal commission statement</h3>
+          <p>Commission rows with matched premium year above 1.</p>
+        </div>
+        <div class="note-card"><p>No commission rows found for the selected commission type.</p></div>
+      </section>
+    
+    <section style="margin-top:18px;">
+      <div class="section-heading">
+        <h3>Overriding statement</h3>
+        <p>Non-renewal overriding rows only.</p>
+      </div>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="">Month</th><th class="">Section</th><th class="">Policy no.</th><th class="">Customer name</th><th class="">Premium year</th><th class="">Bucket</th><th class="number">Net OR</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+                <tr>
+                  <td class="">2026-03</td><td class="">direct or</td><td class="">30793423</td><td class=""></td><td class="">1</td><td class="">first year or</td><td class="number">53.10</td>
+                </tr>
+              
+        </tbody>
+      </table>
+    </div>
+  
+    </section>
+  
+    <section style="margin-top:18px;">
+      <div class="section-heading">
+        <h3>Renewal overriding statement</h3>
+        <p>Overriding rows with premium year above 1.</p>
+      </div>
+      <div class="note-card"><p>No overriding rows found for the selected commission type.</p></div>
+    </section>
+  
+    </section>
+  
+      
+    <section class="credit-block ">
+      <div class="section-heading">
+        <h3>Credit form</h3>
+        <p>Showing Personal commission, Renewal commission, Overriding, Renewal overriding.</p>
+      </div>
+      <div class="credit-sheet">
+        <div class="credit-sheet-header">
+          <div>
+            <h3>EPTS credit statement</h3>
+            <p>Agent 243501 (243501)</p>
+            <p>Personal commission, Renewal commission, Overriding, Renewal overriding</p>
+          </div>
+          <div>
+            <p><strong>Period</strong></p>
+            <p>Latest 1 month (2026-03)</p>
+          </div>
+        </div>
+
+        <div class="credit-lines">
+          
+                      <div class="credit-line">
+                        <div class="label">Personal commission<div class="muted"></div></div>
+                        <div class="value">0.00</div>
+                      </div>
+                    
+                      <div class="credit-line">
+                        <div class="label">Renewal commission<div class="muted"></div></div>
+                        <div class="value">0.00</div>
+                      </div>
+                    
+                      <div class="credit-line">
+                        <div class="label">Overriding<div class="muted">Direct OR</div></div>
+                        <div class="value">53.10</div>
+                      </div>
+                    
+                      <div class="credit-line">
+                        <div class="label">Renewal overriding<div class="muted"></div></div>
+                        <div class="value">0.00</div>
+                      </div>
+                    
+          <div class="credit-line total">
+            <div class="label">Selected commission types total</div>
+            <div class="value">53.10</div>
+          </div>
+        </div>
+
+        <div class="credit-foot">
+          <div class="signature-box">
+            <strong>Prepared by</strong>
+            <span class="muted">EPTS commission system</span>
+          </div>
+          <div class="signature-box">
+            <strong>Acknowledged by agent</strong>
+            <span class="muted">Signature / date</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    </article>
+  </main>
+  </div>
+
+  <script src="./output/agent_lookup_data.js?v=20260807c"></script>
+  <script src="./app.js?v=20260807c"></script>
+
+
+
+
+
+
+
+</body></html>
